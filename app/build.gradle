@@ -1,0 +1,10 @@
+plugins{id 'com.android.application'}
+android{
+ namespace 'com.company.pos'
+ compileSdk 36
+ defaultConfig{applicationId 'com.company.pos';minSdk 24;targetSdk 36;versionCode 1;versionName '1.0.0'}
+ signingConfigs{release{storeFile file('../signing/release.jks');storePassword 'android';keyAlias 'app';keyPassword 'android'}}
+ buildTypes{release{signingConfig signingConfigs.release;minifyEnabled false}}
+ lint{abortOnError false;checkReleaseBuilds false}
+}
+dependencies{implementation 'androidx.webkit:webkit:1.11.0'}
